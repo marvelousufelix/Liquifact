@@ -261,7 +261,7 @@ Toggle and revocation tests:
 Run tests with:
 
 ```bash
-cargo test -p liquifact_escrow test_allowlist
+cargo test -p liquifact test_allowlist
 ```
 
 ### Dense Index Consistency Property Tests
@@ -276,7 +276,7 @@ Property-based tests in `escrow/src/tests/allowlist_index_proptest.rs` verify:
 Run the index property tests with:
 
 ```bash
-cargo test -p liquifact_escrow --lib tests::allowlist_index_proptest::
+cargo test -p liquifact --lib tests::allowlist_index_proptest::
 ```
 
 ## Related Documentation

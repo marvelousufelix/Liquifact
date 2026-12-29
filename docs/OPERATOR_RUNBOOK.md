@@ -271,8 +271,8 @@ Pre-conditions:
   - Tests on Testnet pass.
 
 Steps:
-  1. cargo build --target wasm32v1-none --release -p liquifact_escrow
-  2. stellar contract upload --wasm target/.../liquifact_escrow.wasm ...
+  1. cargo build --target wasm32v1-none --release -p liquifact
+  2. stellar contract upload --wasm target/.../liquifact.wasm ...
      → captures NEW_WASM_HASH
   3. stellar contract invoke --id <ID> ... -- set_legal_hold --active true
      (blocks settlements/claims during the swap window)
@@ -301,8 +301,8 @@ Pre-conditions:
   - Testnet mirror has been upgraded and migrate() called successfully.
 
 Steps:
-  1. cargo build --target wasm32v1-none --release -p liquifact_escrow
-  2. stellar contract upload --wasm target/.../liquifact_escrow.wasm ...
+  1. cargo build --target wasm32v1-none --release -p liquifact
+  2. stellar contract upload --wasm target/.../liquifact.wasm ...
      → captures NEW_WASM_HASH
   3. stellar contract invoke --id <ID> ... -- get_version
      → note STORED_VERSION (e.g., 6)
@@ -336,26 +336,26 @@ Complete all items before promoting to Mainnet.
 rustup target add wasm32v1-none
 
 # 2. Build release WASM
-cargo build --target wasm32v1-none --release -p liquifact_escrow
+cargo build --target wasm32v1-none --release -p liquifact
 
 # 3. Format check
 cargo fmt --all -- --check
 
 # 4. Lint (zero warnings)
-cargo clippy -p liquifact_escrow -- -D warnings
+cargo clippy -p liquifact -- -D warnings
 
 # 5. Full test suite
-cargo test -p liquifact_escrow
+cargo test -p liquifact
 
 # 6. Coverage gate (≥ 95% lines)
 cargo llvm-cov \
   --features testutils \
   --fail-under-lines 95 \
   --summary-only \
-  -p liquifact_escrow
+  -p liquifact
 
 # 7. Confirm WASM artifact exists
-ls target/wasm32v1-none/release/liquifact_escrow.wasm
+ls target/wasm32v1-none/release/liquifact.wasm
 ```
 
 ### Contract security checklist
@@ -383,7 +383,7 @@ export LIQUIFACT_ADMIN_ADDRESS=G...
 
 # Upload WASM
 stellar contract upload \
-  --wasm target/wasm32v1-none/release/liquifact_escrow.wasm \
+  --wasm target/wasm32v1-none/release/liquifact.wasm \
   --source $SOURCE_SECRET \
   --network $STELLAR_NETWORK
 
@@ -431,7 +431,7 @@ that calls `env.deployer().update_current_contract_wasm(new_wasm_hash)`.
 ```bash
 # Step 1: Upload new WASM (get new hash)
 stellar contract upload \
-  --wasm target/wasm32v1-none/release/liquifact_escrow.wasm \
+  --wasm target/wasm32v1-none/release/liquifact.wasm \
   --source $SOURCE_SECRET \
   --network $STELLAR_NETWORK
 

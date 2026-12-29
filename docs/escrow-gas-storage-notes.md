@@ -168,7 +168,7 @@ Asset Contract transfers where applicable).
 Run the regression suite with:
 
 ```bash
-cargo test -p liquifact_escrow --lib tests::batch_budget::
+cargo test -p liquifact --lib tests::batch_budget::
 ```
 
 ## Persistent investor key TTL extension (issue #1684)

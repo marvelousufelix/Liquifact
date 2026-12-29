@@ -17,7 +17,7 @@ tokenized invoices until settlement.
 
 | Contract | Network | Contract ID | Explorer |
 |----------|---------|-------------|----------|
-| `liquifact_escrow` | Stellar **testnet** | `CDQCKR2YU6IVQ4GYPBMXBPZ4FGFQB5H25AI7ZSETHS2CZ5ZRCWQDSO6P` | [stellar.expert](https://stellar.expert/explorer/testnet/contract/CDQCKR2YU6IVQ4GYPBMXBPZ4FGFQB5H25AI7ZSETHS2CZ5ZRCWQDSO6P) |
+| `liquifact` | Stellar **testnet** | `CDQCKR2YU6IVQ4GYPBMXBPZ4FGFQB5H25AI7ZSETHS2CZ5ZRCWQDSO6P` | [stellar.expert](https://stellar.expert/explorer/testnet/contract/CDQCKR2YU6IVQ4GYPBMXBPZ4FGFQB5H25AI7ZSETHS2CZ5ZRCWQDSO6P) |
 
 Machine-readable details (deployer, wasm hash, init arguments) live in
 [`deployments/testnet.json`](deployments/testnet.json). The testnet instance was
@@ -31,8 +31,8 @@ escrow wasm past the network's 128 KiB contract size limit. Strip spec docs
 before deploying (the interface itself is unchanged):
 
 ```bash
-cargo build --target wasm32v1-none --release -p liquifact_escrow
-stellar contract optimize --wasm target/wasm32v1-none/release/liquifact_escrow.wasm --wasm-out target/opt.wasm
+cargo build --target wasm32v1-none --release -p liquifact
+stellar contract optimize --wasm target/wasm32v1-none/release/liquifact.wasm --wasm-out target/opt.wasm
 python3 scripts/strip_spec_docs.py target/opt.wasm target/deploy.wasm
 stellar contract deploy --wasm target/deploy.wasm --source <key> --network testnet
 stellar contract invoke --id <CONTRACT_ID> --source <key> --network testnet -- init \
@@ -167,9 +167,9 @@ for your installed `stellar` CLI version.
 
 ```bash
 rustup target add wasm32v1-none
-cargo build --target wasm32v1-none --release -p liquifact_escrow
+cargo build --target wasm32v1-none --release -p liquifact
 # Artifact (typical):
-# target/wasm32v1-none/release/liquifact_escrow.wasm
+# target/wasm32v1-none/release/liquifact.wasm
 ```
 liquifact-contracts/
 ├── Cargo.toml           # Workspace definition

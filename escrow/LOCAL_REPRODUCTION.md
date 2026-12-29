@@ -18,7 +18,7 @@ cargo install cargo-llvm-cov
 ### From workspace root:
 ```bash
 cd /path/to/Liquifact-contracts
-cargo llvm-cov --features testutils --fail-under-lines 95 --summary-only -p liquifact_escrow
+cargo llvm-cov --features testutils --fail-under-lines 95 --summary-only -p liquifact
 ```
 
 ### From escrow directory:
@@ -43,7 +43,7 @@ The full-lifecycle integration tests use real Stellar Asset Contract tokens and 
 `escrow/src/tests/mod.rs`. Run the focused suite from the workspace root with:
 
 ```bash
-cargo test -p liquifact_escrow --lib -- tests::integration::
+cargo test -p liquifact --lib -- tests::integration::
 ```
 
 This covers open/fund/overfund snapshots, settlement and claims, tiered yield locks, legal holds,
@@ -74,21 +74,21 @@ cargo test -- --ignored
 
 The CI is configured in `.github/workflows/ci.yml` to run:
 1. `cargo fmt --all -- --check`
-2. `cargo clippy -p liquifact_escrow -- -D warnings`
+2. `cargo clippy -p liquifact -- -D warnings`
 3. `cargo build`
 4. `cargo test`
-5. `cargo llvm-cov --features testutils --fail-under-lines 95 --summary-only -p liquifact_escrow`
+5. `cargo llvm-cov --features testutils --fail-under-lines 95 --summary-only -p liquifact`
 
 ## Checking the WASM Size Budget
 
 Soroban enforces a **128 KiB (131,072 bytes)** contract size limit. To catch size regressions locally before opening a PR, build the release WASM and run `scripts/check_wasm_size.py`:
 
 ```bash
-cargo build --target wasm32v1-none --release -p liquifact_escrow
+cargo build --target wasm32v1-none --release -p liquifact
 python3 scripts/check_wasm_size.py
 ```
 
-By default, the script inspects `target/wasm32v1-none/release/liquifact_escrow.wasm` against a budget of `131072` bytes. You can override the budget with `--max` or pass a custom `.wasm` path (for example, after running `scripts/strip_spec_docs.py`):
+By default, the script inspects `target/wasm32v1-none/release/liquifact.wasm` against a budget of `131072` bytes. You can override the budget with `--max` or pass a custom `.wasm` path (for example, after running `scripts/strip_spec_docs.py`):
 
 ```bash
 python3 scripts/check_wasm_size.py --max 120000

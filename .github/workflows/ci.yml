@@ -37,7 +37,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
 
       - name: Build WASM
-        run: cargo build --target wasm32v1-none --release -p liquifact_escrow
+        run: cargo build --target wasm32v1-none --release -p liquifact
 
       - name: Test (core suites)
-        run: "cargo test -p liquifact_escrow --lib -- tests::init:: tests::funding:: tests::settlement:: tests::admin::"
+        run: "cargo test -p liquifact --lib -- tests::init:: tests::funding:: tests::settlement:: tests::admin::"
